@@ -76,7 +76,25 @@ Open `http://localhost:3000`.
 
 ```bash
 pnpm build
-pnpm start
+```
+
+The build is a static export written to `out/`. Serve it with any static file server (for example `npx serve out`).
+
+## Deployment
+
+The site deploys to GitHub Pages at [xuankhanh1612.github.io/ai-browser-games](https://xuankhanh1612.github.io/ai-browser-games/). Pushes to `main` run `.github/workflows/pages.yml`, which builds the static export and publishes it. The repository's Pages source must be set to **GitHub Actions** (Settings → Pages).
+
+The workflow sets two build-time variables:
+
+- `NEXT_PUBLIC_BASE_PATH=/ai-browser-games` — the repository subpath every asset and route is prefixed with
+- `NEXT_PUBLIC_SITE_URL` — the canonical origin used for metadata, robots, and the sitemap
+
+To produce the same static export locally:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/ai-browser-games \
+NEXT_PUBLIC_SITE_URL=https://xuankhanh1612.github.io/ai-browser-games \
+pnpm build
 ```
 
 ## Running benchmarks yourself

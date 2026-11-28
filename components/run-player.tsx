@@ -67,6 +67,16 @@ export function RunPlayer({ runs, initialId }: RunPlayerProps) {
     setCoarsePointer(window.matchMedia("(pointer: coarse)").matches);
   }, []);
 
+  // Static export (GitHub Pages) prerenders this page with an empty query
+  // string, so honor ?model=<id> deep links on the client after hydration.
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("model");
+    if (requested && runs.some((run) => run.id === requested)) {
+      setSelectedId((current) => (current === requested ? current : requested));
+    }
+    // Run once for the URL as loaded; later swaps go through select().
+  }, [runs]);
+
   // Stop the page from scrolling when game keys are pressed on the play page.
   // The keys still reach the game while its iframe is focused (those events
   // fire inside the frame and never reach this listener); this only catches

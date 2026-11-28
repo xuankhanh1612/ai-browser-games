@@ -2,6 +2,9 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import { ImageResponse } from "next/og";
 
+// Rendered once at build time into a static file for GitHub Pages.
+export const dynamic = "force-static";
+
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = "AI Browser Games - eight AI models built the same three games";
