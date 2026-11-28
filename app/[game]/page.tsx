@@ -11,6 +11,7 @@ import {
   getRunsByGame,
   type GameSlug
 } from "@/lib/games";
+import { shareImage } from "@/lib/site";
 import styles from "./game.module.css";
 
 type GamePageProps = {
@@ -36,7 +37,10 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
     openGraph: {
       title: `${game.title} · AI Browser Games`,
       description: game.description,
-      url: `/${game.slug}`
+      url: `/${game.slug}`,
+      // A child openGraph replaces the layout's, so the share image must be
+      // restated here (see shareImage in lib/site.ts).
+      images: [shareImage]
     }
   };
 }

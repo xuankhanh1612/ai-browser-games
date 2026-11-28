@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { siteDescription, siteName, siteUrl } from "@/lib/site";
+import { shareImage, siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,6 +14,9 @@ const geistMono = Geist_Mono({
   preload: false
 });
 
+// Set by the GitHub Pages workflow; empty during local dev.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -23,17 +26,31 @@ export const metadata: Metadata = {
   description: siteDescription,
   applicationName: siteName,
   alternates: { canonical: "/" },
+  // The OG and touch icons live in route-form modules (app/<name>.png/route.tsx)
+  // so the static export writes real .png files — GitHub Pages serves the file
+  // convention's extensionless output as application/octet-stream, which social
+  // scrapers reject. Route-form images are not auto-linked, so they are declared
+  // here explicitly (no file convention left to dual-source).
+  icons: {
+    apple: {
+      url: `${basePath}/apple-icon.png`,
+      sizes: "180x180",
+      type: "image/png"
+    }
+  },
   openGraph: {
     title: siteName,
     description: siteDescription,
     siteName,
     type: "website",
-    url: "/"
+    url: "/",
+    images: [shareImage]
   },
   twitter: {
     card: "summary_large_image",
     title: siteName,
-    description: siteDescription
+    description: siteDescription,
+    images: [{ url: shareImage.url, alt: shareImage.alt }]
   }
 };
 

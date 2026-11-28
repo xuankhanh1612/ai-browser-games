@@ -13,3 +13,15 @@ export const siteUrl =
 export const siteName = "AI Browser Games";
 export const siteDescription =
   "Eight AI models built the same three browser games. Browse them, play them, and see what each one cost.";
+
+/** Share/OG image served by app/opengraph-image.png/route.tsx. Resolved
+ * against metadataBase (siteUrl), so the URL stays correct under the GitHub
+ * Pages base path. Every segment that sets `openGraph` must include it —
+ * a child's openGraph replaces the layout's instead of merging. */
+export const shareImage = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: "AI Browser Games - eight AI models built the same three games"
+};
