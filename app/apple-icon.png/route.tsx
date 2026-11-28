@@ -1,12 +1,16 @@
 import { ImageResponse } from "next/og";
 
-// Rendered once at build time into a static file for GitHub Pages.
+// Implemented as a route (app/apple-icon.png/route.tsx) instead of the
+// apple-icon file convention: under `output: export` the convention emits an
+// extensionless file, which GitHub Pages serves as application/octet-stream
+// instead of image/png. Rendered once at build time.
 export const dynamic = "force-static";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
+export const alt = "AI Browser Games";
 
-export default function AppleIcon() {
+export function GET() {
   return new ImageResponse(
     (
       <div
@@ -26,6 +30,6 @@ export default function AppleIcon() {
         ABG
       </div>
     ),
-    { ...size }
+    { width: size.width, height: size.height }
   );
 }

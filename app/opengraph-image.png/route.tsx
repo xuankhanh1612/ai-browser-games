@@ -2,7 +2,10 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import { ImageResponse } from "next/og";
 
-// Rendered once at build time into a static file for GitHub Pages.
+// Implemented as a route (app/opengraph-image.png/route.tsx) instead of the
+// opengraph-image file convention: under `output: export` the convention emits
+// an extensionless file, which GitHub Pages serves as application/octet-stream
+// and social scrapers reject. Rendered once at build time.
 export const dynamic = "force-static";
 
 export const size = { width: 1200, height: 630 };
@@ -26,7 +29,7 @@ const TILE = {
   color: "#f4f4f5"
 };
 
-export default function OpengraphImage() {
+export function GET() {
   return new ImageResponse(
     (
       <div
@@ -103,6 +106,6 @@ export default function OpengraphImage() {
         </div>
       </div>
     ),
-    { ...size }
+    { width: size.width, height: size.height }
   );
 }
