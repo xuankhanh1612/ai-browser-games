@@ -15,7 +15,6 @@ import styles from "./game.module.css";
 
 type GamePageProps = {
   params: Promise<{ game: string }>;
-  searchParams: Promise<{ model?: string }>;
 };
 
 export function generateStaticParams() {
@@ -42,9 +41,10 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
   };
 }
 
-export default async function GamePage({ params, searchParams }: GamePageProps) {
+// The page is statically exported (GitHub Pages), so it cannot read
+// searchParams here. RunPlayer picks up ?model=<id> on the client instead.
+export default async function GamePage({ params }: GamePageProps) {
   const { game: slug } = await params;
-  const { model } = await searchParams;
   const game = getGameDefinition(slug);
 
   if (!game) {
@@ -58,7 +58,7 @@ export default async function GamePage({ params, searchParams }: GamePageProps) 
   }
 
   const figIndex = gameDefinitions.findIndex((g) => g.slug === game.slug) + 1;
-  const initialId = model ?? getRunLeaders(runs).cheapest?.id ?? runs[0].id;
+  const initialId = getRunLeaders(runs).cheapest?.id ?? runs[0].id;
 
   return (
     <div className={styles.shell}>

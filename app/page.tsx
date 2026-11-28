@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { Explorer } from "@/components/explorer";
 import { HeroLogos } from "@/components/hero-logos";
 import { Leaderboard } from "@/components/leaderboard";
@@ -11,10 +12,9 @@ import { getAllRuns, getModelSummaries, getRunStats } from "@/lib/games";
 import { formatCost, formatMultiple } from "@/lib/format";
 import styles from "./page.module.css";
 
-// Render on demand so URL filter/sort state (useSearchParams) is resolved on the
-// server and the interactive Explorer ships in the HTML, instead of being
-// deferred to a client-only render that can briefly leave controls unclickable.
-export const dynamic = "force-dynamic";
+// This page is statically prerendered for GitHub Pages (no server at runtime).
+// URL filter/sort state (useSearchParams) resolves on the client after
+// hydration, so Explorer sits behind a Suspense boundary for the static shell.
 
 export default function HomePage() {
   const runs = getAllRuns();
@@ -128,7 +128,9 @@ export default function HomePage() {
           })}
         </section>
 
-        <Explorer runs={runs} stats={stats} />
+        <Suspense fallback={<section id="explore" aria-hidden="true" />}>
+          <Explorer runs={runs} stats={stats} />
+        </Suspense>
 
         <Leaderboard models={models} />
       </main>

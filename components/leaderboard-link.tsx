@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import styles from "./chrome.module.css";
 
 /**
@@ -19,9 +20,10 @@ export function LeaderboardLink() {
     history.replaceState(null, "", "#leaderboard");
   };
 
+  // next/link (not a bare <a>) so the GitHub Pages base path is applied.
   return (
-    <a href="/#leaderboard" className={styles.navLink} onClick={onClick}>
+    <Link href="/#leaderboard" className={styles.navLink} onClick={onClick}>
       Models by avg cost
-    </a>
+    </Link>
   );
 }
