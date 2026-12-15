@@ -19,7 +19,13 @@ type GamePageProps = {
 };
 
 export function generateStaticParams() {
-  return gameDefinitions.map((game) => ({ game: game.slug }));
+  // Only export pages for games that already have committed runs — a newly
+  // added game definition must not 404 the static build before its data is
+  // generated (pnpm generate:games-together / generate:games-other).
+  const byGame = getRunsByGame();
+  return gameDefinitions
+    .filter((game) => (byGame[game.slug] ?? []).length > 0)
+    .map((game) => ({ game: game.slug }));
 }
 
 export async function generateMetadata({ params }: GamePageProps): Promise<Metadata> {

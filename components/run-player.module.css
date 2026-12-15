@@ -366,3 +366,115 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.review {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+}
+
+.reviewHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reviewLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.reviewScoreLine {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+}
+
+.reviewScore {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.reviewScore[data-tier="GO_FOR_LAUNCH"] {
+  color: var(--ink);
+}
+
+.reviewScore[data-tier="NEEDS_WORK"] {
+  color: var(--text-soft);
+}
+
+.reviewScore[data-tier="BLOCKED"] {
+  color: var(--text-muted);
+}
+
+.reviewMax {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.reviewTier {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.reviewTier[data-tier="GO_FOR_LAUNCH"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.reviewTier[data-tier="BLOCKED"] {
+  color: var(--text-muted);
+}
+
+.reviewChecks {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.reviewChecks li {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.reviewChecks li[data-status="warn"] {
+  color: var(--text-muted);
+}
+
+.reviewMark {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.reviewChecks li[data-status="warn"] .reviewMark {
+  color: var(--text-muted);
+}
+
+.reviewSummary {
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.reviewInfo {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}

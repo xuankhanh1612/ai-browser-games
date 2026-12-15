@@ -10,9 +10,21 @@ export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.NODE_ENV === "production" ? PRODUCTION_SITE_URL : "http://localhost:3000");
 
+import { spellCount } from "@/lib/format";
+import { getAllRuns, getModelSummaries } from "@/lib/games";
+
 export const siteName = "AI Browser Games";
-export const siteDescription =
-  "Eight AI models built the same three browser games. Browse them, play them, and see what each one cost.";
+
+/** Counts come from the committed benchmark data, so the copy stays truthful
+ * as models and games are added (see docs/G9K-REVIEW.md and the generator
+ * scripts). */
+export function getSiteDescription() {
+  const models = getModelSummaries().length;
+  const games = new Set(getAllRuns().map((run) => run.gameSlug)).size;
+  return `${spellCount(models, true)} AI models built the same ${spellCount(
+    games
+  )} browser games. Browse them, play them, and see what each one cost.`;
+}
 
 /** Share/OG image served by app/opengraph-image.png/route.tsx. Resolved
  * against metadataBase (siteUrl), so the URL stays correct under the GitHub
@@ -23,5 +35,5 @@ export const shareImage = {
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "AI Browser Games - eight AI models built the same three games"
+  alt: "AI Browser Games - model-generated browser game benchmark"
 };

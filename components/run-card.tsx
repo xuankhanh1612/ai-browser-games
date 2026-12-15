@@ -95,6 +95,16 @@ export function RunCard({ run, stats, gameCheapest, index = 0 }: RunCardProps) {
               : " tokens"}
           </span>
         </div>
+        {run.review ? (
+          <div
+            className={styles.g9k}
+            data-tier={run.review.tier}
+            title={`Game9K review: ${run.review.score}/100 — ${run.review.tier}`}
+          >
+            <span className={styles.g9kLabel}>G9K</span>
+            <span className={`${styles.g9kScore} tnum`}>{run.review.score}</span>
+          </div>
+        ) : null}
       </div>
     </Link>
   );

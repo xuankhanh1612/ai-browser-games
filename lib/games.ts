@@ -3,12 +3,19 @@ import {
   prepareEmbeddedGameHtml,
   snakeGameHtml
 } from "@/lib/game-html";
+import { reviewGameHtml } from "@/lib/g9k-review";
 import { makerFromSourceId, type Maker, type MakerId } from "@/lib/makers";
 import type { GameEntry } from "@/types/game";
 import generatedGames from "@/generated/games.json";
 import openrouterGames from "@/generated/openrouter-games.json";
 
-export type GameSlug = "snake" | "tetris" | "breakout";
+export type GameSlug =
+  | "snake"
+  | "tetris"
+  | "breakout"
+  | "runner"
+  | "invaders"
+  | "2048-lite";
 
 export type GameDefinition = {
   slug: GameSlug;
@@ -23,6 +30,9 @@ type GeneratedGamesFile = {
   snakeEntries?: GameEntry[];
   tetrisLiteEntries?: GameEntry[];
   breakoutEntries?: GameEntry[];
+  runnerEntries?: GameEntry[];
+  invadersEntries?: GameEntry[];
+  puzzle2048Entries?: GameEntry[];
 };
 
 const generated = generatedGames as GeneratedGamesFile;
@@ -57,6 +67,8 @@ function prepareEntryForDisplay(entry: GameEntry): GameEntry {
     game: entry.game === "Tetris-lite" ? "Tetris" : entry.game,
     html: prepareEmbeddedGameHtml(entry.html),
     broken: Boolean(syntaxError),
+    // Scored against the raw document (before the iframe prelude is injected).
+    review: reviewGameHtml(entry.html, { broken: Boolean(syntaxError) }),
     description: entry.description
   };
 }
@@ -119,6 +131,33 @@ export const gameDefinitions: GameDefinition[] = [
     description:
       "A paddle-and-ball benchmark for comparing physics, brick collision, scoring, levels, and visual feedback.",
     cardText: "Ball physics, paddle control, brick hits, and polish."
+  },
+  {
+    slug: "runner",
+    entriesKey: "runnerEntries",
+    name: "Runner",
+    title: "Runner",
+    description:
+      "An endless-runner benchmark for comparing procedural obstacles, jump timing, speed ramping, and distance scoring.",
+    cardText: "Procedural obstacles, jump feel, pacing, and distance score."
+  },
+  {
+    slug: "invaders",
+    entriesKey: "invadersEntries",
+    name: "Invaders",
+    title: "Invaders",
+    description:
+      "A space-shooter benchmark for comparing wave logic, projectile handling, enemy patterns, lives, and combat clarity.",
+    cardText: "Wave AI, shooting, collisions, and combat clarity."
+  },
+  {
+    slug: "2048-lite",
+    entriesKey: "puzzle2048Entries",
+    name: "2048-lite",
+    title: "2048-lite",
+    description:
+      "A sliding-tile puzzle benchmark for comparing grid logic, merge rules, animation polish, and game-over detection.",
+    cardText: "Grid moves, merge logic, animation, and win/loss flow."
   }
 ];
 
@@ -146,11 +185,17 @@ export const snakeEntries: GameEntry[] =
 
 export const tetrisLiteEntries: GameEntry[] = entriesForKey("tetrisLiteEntries");
 export const breakoutEntries: GameEntry[] = entriesForKey("breakoutEntries");
+export const runnerEntries: GameEntry[] = entriesForKey("runnerEntries");
+export const invadersEntries: GameEntry[] = entriesForKey("invadersEntries");
+export const puzzle2048Entries: GameEntry[] = entriesForKey("puzzle2048Entries");
 
 export const entriesByGame: Record<GameSlug, GameEntry[]> = {
   snake: snakeEntries,
   tetris: tetrisLiteEntries,
-  breakout: breakoutEntries
+  breakout: breakoutEntries,
+  runner: runnerEntries,
+  invaders: invadersEntries,
+  "2048-lite": puzzle2048Entries
 };
 
 export const allEntries = gameDefinitions.flatMap((game) => entriesByGame[game.slug]);
@@ -165,12 +210,6 @@ export type Run = GameEntry & {
   gameSlug: GameSlug;
 };
 
-const GAME_NAME_TO_SLUG: Record<string, GameSlug> = {
-  Snake: "snake",
-  Tetris: "tetris",
-  Breakout: "breakout"
-};
-
 function toRun(entry: GameEntry, gameSlug: GameSlug): Run {
   return {
     ...entry,
@@ -183,7 +222,10 @@ export function getRunsByGame(): Record<GameSlug, Run[]> {
   return {
     snake: snakeEntries.map((entry) => toRun(entry, "snake")),
     tetris: tetrisLiteEntries.map((entry) => toRun(entry, "tetris")),
-    breakout: breakoutEntries.map((entry) => toRun(entry, "breakout"))
+    breakout: breakoutEntries.map((entry) => toRun(entry, "breakout")),
+    runner: runnerEntries.map((entry) => toRun(entry, "runner")),
+    invaders: invadersEntries.map((entry) => toRun(entry, "invaders")),
+    "2048-lite": puzzle2048Entries.map((entry) => toRun(entry, "2048-lite"))
   };
 }
 
