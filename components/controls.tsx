@@ -9,18 +9,18 @@ import type {
 } from "@/lib/runs-view";
 import styles from "./controls.module.css";
 
+type GameOption = { value: GameFilter; label: string };
+
 type ControlsProps = {
   state: ViewState;
   availableMakers: Set<string>;
+  /** Games that actually have runs — the list is data-driven so newly added
+   * benchmark games appear only once their generated data lands. */
+  games: GameOption[];
   onChange: (patch: Partial<ViewState>) => void;
 };
 
-const GAME_OPTIONS: { value: GameFilter; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "snake", label: "Snake" },
-  { value: "tetris", label: "Tetris" },
-  { value: "breakout", label: "Breakout" }
-];
+const ALL_OPTION: GameOption = { value: "all", label: "All" };
 
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: "cost", label: "Cost" },
@@ -32,7 +32,8 @@ const VIEW_OPTIONS: { value: ViewMode; label: string }[] = [
   { value: "table", label: "Table" }
 ];
 
-export function Controls({ state, availableMakers, onChange }: ControlsProps) {
+export function Controls({ state, availableMakers, games, onChange }: ControlsProps) {
+  const gameOptions: GameOption[] = [ALL_OPTION, ...games];
   const toggleMaker = (id: (typeof MAKER_ORDER)[number]) => {
     const next = state.makers.includes(id)
       ? state.makers.filter((m) => m !== id)
@@ -52,7 +53,7 @@ export function Controls({ state, availableMakers, onChange }: ControlsProps) {
     <div className={styles.bar}>
       <div className={styles.row}>
         <div className={styles.segment} role="group" aria-label="Filter by game">
-          {GAME_OPTIONS.map((option) => (
+          {gameOptions.map((option) => (
             <button
               key={option.value}
               type="button"

@@ -9,7 +9,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import type { MakerId } from "@/lib/makers";
 import { getAllRuns, getModelSummaries, getRunStats } from "@/lib/games";
-import { formatCost, formatMultiple } from "@/lib/format";
+import { formatCost, formatMultiple, spellCount } from "@/lib/format";
 import styles from "./page.module.css";
 
 // This page is statically prerendered for GitHub Pages (no server at runtime).
@@ -90,7 +90,10 @@ export default function HomePage() {
                 className={styles.heroPillLogo}
               />
             </a>
-            <h1 className={styles.title}>Eight AI models built the same three games.</h1>
+            <h1 className={styles.title}>
+              {spellCount(models.length, true)} AI models built the same{" "}
+              {spellCount(new Set(runs.map((run) => run.gameSlug)).size)} games.
+            </h1>
             <p className={styles.standfirst}>
               Browse them, play them, and see what each one cost.
             </p>

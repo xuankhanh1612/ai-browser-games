@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Controls } from "@/components/controls";
 import { Gallery } from "@/components/gallery";
 import { CompareTable } from "@/components/compare-table";
-import type { Run, RunStats } from "@/lib/games";
+import { gameDefinitions, type Run, type RunStats } from "@/lib/games";
 import {
   DEFAULT_VIEW,
   filterRuns,
@@ -24,7 +24,10 @@ type ExplorerProps = {
   stats: RunStats;
 };
 
-const GAME_VALUES = new Set(["all", "snake", "tetris", "breakout"]);
+const GAME_VALUES = new Set<string>([
+  "all",
+  ...gameDefinitions.map((game) => game.slug)
+]);
 
 export function Explorer({ runs, stats }: ExplorerProps) {
   const router = useRouter();
@@ -86,6 +89,15 @@ export function Explorer({ runs, stats }: ExplorerProps) {
     return set;
   }, [runs]);
 
+  // Only offer game tabs that have committed runs, so definitions whose data
+  // has not been generated yet stay out of the filter bar.
+  const availableGames = useMemo(() => {
+    const present = new Set(runs.map((run) => run.gameSlug));
+    return gameDefinitions
+      .filter((game) => present.has(game.slug))
+      .map((game) => ({ value: game.slug, label: game.name }));
+  }, [runs]);
+
   const visible = useMemo(() => {
     const filtered = filterRuns(runs, state.game, state.makers, state.hideFailed);
     return sortRuns(filtered, state.sort, state.dir);
@@ -93,7 +105,12 @@ export function Explorer({ runs, stats }: ExplorerProps) {
 
   return (
     <section id="explore" className={styles.explorer}>
-      <Controls state={state} availableMakers={availableMakers} onChange={onChange} />
+      <Controls
+        state={state}
+        availableMakers={availableMakers}
+        games={availableGames}
+        onChange={onChange}
+      />
       <div className={styles.body}>
         {state.view === "gallery" ? (
           <Gallery runs={visible} stats={stats} />

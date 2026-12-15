@@ -108,6 +108,9 @@ export function CompareTable({ runs, stats, sort, dir, onSort }: CompareTablePro
             <th className={styles.thNum} scope="col">
               Out
             </th>
+            <th className={styles.thNum} scope="col" title="Game9K review score">
+              G9K
+            </th>
           </tr>
         </thead>
         <tbody ref={flipRef}>
@@ -157,6 +160,12 @@ export function CompareTable({ runs, stats, sort, dir, onSort }: CompareTablePro
               </td>
               <td className={`${styles.num} ${styles.muted} tnum`}>
                 {formatTokens(run.outputTokens)}
+              </td>
+              <td
+                className={`${styles.num} tnum`}
+                title={run.review ? `Game9K tier: ${run.review.tier}` : undefined}
+              >
+                {run.review ? run.review.score : "—"}
               </td>
             </tr>
           ))}

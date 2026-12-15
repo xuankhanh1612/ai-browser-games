@@ -27,7 +27,7 @@ const MODELS_TO_ADD = [
   },
 ];
 
-const promptVersion = "v2";
+const promptVersion = "v3";
 
 const gamePrompts = [
   {
@@ -74,6 +74,57 @@ const gamePrompts = [
       "- The game must fit cleanly inside a square 480x480 iframe.",
       "- Support keyboard and pointer controls for the paddle.",
       "- Include ball physics, brick collision, score, lives or restart handling, and clear visual feedback.",
+      "- Keep the design tasteful and minimal.",
+      "- Keep the implementation compact and avoid unnecessary code or commentary.",
+      "- Do not depend on any external assets, fonts, libraries, or network requests.",
+    ].join("\n"),
+  },
+  {
+    key: "runnerEntries",
+    game: "Runner",
+    slug: "runner",
+    prompt: [
+      "Build a polished browser endless runner game as a single self-contained HTML document.",
+      "Requirements:",
+      "- Return only HTML, with inline CSS and JavaScript. No markdown fences.",
+      "- The game must fit cleanly inside a square 480x480 iframe.",
+      "- Make the game immediately playable after the user clicks into the iframe.",
+      "- Support jumping with the Space key or ArrowUp/W, and ducking with ArrowDown/S; accept ArrowLeft/Right or A/D for lateral movement if useful.",
+      "- Include procedurally generated obstacles, a rising speed curve, distance score, game over, restart handling, and clear visual feedback.",
+      "- Keep the design tasteful and minimal.",
+      "- Keep the implementation compact and avoid unnecessary code or commentary.",
+      "- Do not depend on any external assets, fonts, libraries, or network requests.",
+    ].join("\n"),
+  },
+  {
+    key: "invadersEntries",
+    game: "Invaders",
+    slug: "invaders",
+    prompt: [
+      "Build a polished browser space shooter game as a single self-contained HTML document.",
+      "Requirements:",
+      "- Return only HTML, with inline CSS and JavaScript. No markdown fences.",
+      "- The game must fit cleanly inside a square 480x480 iframe.",
+      "- Make the game immediately playable after the user clicks into the iframe.",
+      "- Support moving with the Arrow keys or A/D and firing with the Space key.",
+      "- Include descending enemy waves with varied movement, enemy fire, collisions, score, lives, game over, restart handling, and clear visual feedback.",
+      "- Keep the design tasteful and minimal.",
+      "- Keep the implementation compact and avoid unnecessary code or commentary.",
+      "- Do not depend on any external assets, fonts, libraries, or network requests.",
+    ].join("\n"),
+  },
+  {
+    key: "puzzle2048Entries",
+    game: "2048-lite",
+    slug: "2048-lite",
+    prompt: [
+      "Build a polished browser sliding-tile merge puzzle (2048-lite) as a single self-contained HTML document.",
+      "Requirements:",
+      "- Return only HTML, with inline CSS and JavaScript. No markdown fences.",
+      "- The game must fit cleanly inside a square 480x480 iframe.",
+      "- Make the game immediately playable after the user clicks into the iframe.",
+      "- Support sliding tiles with the Arrow keys and WASD, plus touch swipes.",
+      "- Include correct 2x tile merging on collision, score tracking, smooth slide and merge animation, game-over detection when no moves remain, restart handling, and clear visual feedback.",
       "- Keep the design tasteful and minimal.",
       "- Keep the implementation compact and avoid unnecessary code or commentary.",
       "- Do not depend on any external assets, fonts, libraries, or network requests.",

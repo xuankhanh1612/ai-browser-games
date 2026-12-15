@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { GameFrame } from "@/components/game-frame";
 import { MakerLogo } from "@/components/logos";
 import { formatCost, formatTokens, formatTokensFull } from "@/lib/format";
+import { G9K_TIER_LABELS } from "@/lib/g9k-review";
 import type { Run } from "@/lib/games";
 import styles from "./run-player.module.css";
 
@@ -203,6 +204,53 @@ export function RunPlayer({ runs, initialId }: RunPlayerProps) {
               <i className={styles.swatchOutput} /> Output
             </span>
           </div>
+
+          {selected.review ? (
+            <div className={styles.review} key={`review-${selected.id}`}>
+              <div className={styles.reviewHead}>
+                <span className={styles.reviewLabel}>Game9K review</span>
+                <span className={styles.reviewScoreLine}>
+                  <span
+                    className={`${styles.reviewScore} tnum`}
+                    data-tier={selected.review.tier}
+                  >
+                    {selected.review.score}
+                  </span>
+                  <span className={styles.reviewMax}>/100</span>
+                </span>
+              </div>
+              <p className={styles.reviewTier} data-tier={selected.review.tier}>
+                {G9K_TIER_LABELS[selected.review.tier]}
+              </p>
+              <ul className={styles.reviewChecks}>
+                {selected.review.checks
+                  .filter((check) => check.status === "fail" || check.status === "warn")
+                  .map((check) => (
+                    <li key={check.id} data-status={check.status}>
+                      <span className={styles.reviewMark} aria-hidden="true">
+                        {check.status === "warn" ? "!" : "×"}
+                      </span>
+                      <span>
+                        {check.label}
+                        {check.detail ? ` — ${check.detail}` : ""}
+                      </span>
+                    </li>
+                  ))}
+              </ul>
+              <p className={styles.reviewSummary}>
+                {selected.review.passed}/{selected.review.scored} checks passed
+                {" · "}
+                {selected.review.rawKb} KB
+              </p>
+              {selected.review.checks
+                .filter((check) => check.status === "info")
+                .map((check) => (
+                  <p key={check.id} className={styles.reviewInfo}>
+                    {check.detail ?? check.label}
+                  </p>
+                ))}
+            </div>
+          ) : null}
         </aside>
       </div>
 

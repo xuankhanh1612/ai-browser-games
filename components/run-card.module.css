@@ -184,3 +184,37 @@
 .tokensSplit {
   color: var(--text-muted);
 }
+
+.g9k {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  width: fit-content;
+}
+
+.g9k[data-tier="GO_FOR_LAUNCH"] {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.g9k[data-tier="BLOCKED"] {
+  border-style: dashed;
+  color: var(--text-muted);
+}
+
+.g9kLabel {
+  text-transform: uppercase;
+}
+
+.g9kScore {
+  font-size: 11px;
+  font-weight: 600;
+}

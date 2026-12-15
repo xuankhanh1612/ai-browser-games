@@ -45,3 +45,33 @@ export function formatMultiple(value: number, baseline: number) {
 
   return multiple >= 10 ? `${Math.round(multiple)}x` : `${multiple.toFixed(1)}x`;
 }
+
+const NUMBER_WORDS = [
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+  "eleven",
+  "twelve",
+  "thirteen",
+  "fourteen",
+  "fifteen",
+  "sixteen",
+  "seventeen",
+  "eighteen",
+  "nineteen",
+  "twenty"
+];
+
+/** Spell a small count for headline copy ("three", "Eight"). Falls back to digits. */
+export function spellCount(value: number, capitalize = false) {
+  const word = NUMBER_WORDS[value] ?? String(value);
+  return capitalize ? word.charAt(0).toUpperCase() + word.slice(1) : word;
+}
